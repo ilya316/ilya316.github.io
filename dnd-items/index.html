@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru" data-kind="items">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15131b">
+  <title>Сокровищница · Каталог предметов</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="core.js"></script>
+  <script defer src="rich-text.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">К каталогу</a>
+  <header class="masthead">
+    <div class="brand"><span class="sigil" aria-hidden="true">✦</span><div><p class="eyebrow">Личная библиотека · D&D 5e</p><h1 id="title">Сокровищница</h1></div></div>
+    <div class="header-actions"><span class="edition">2014 + 2024</span><button id="theme" class="quiet" aria-label="Переключить светлую и тёмную тему">◐ Тема</button><button id="backup" class="quiet">Мои данные ↗</button></div>
+  </header>
+  <div class="intro"><p id="subtitle">Заклинания под рукой. Найди нужное, собери своё.</p><span id="collection-info"></span></div>
+  <div id="storage-warning" class="notice" role="status" hidden></div>
+  <div class="workspace">
+    <aside class="filters" aria-label="Фильтры каталога"><div class="filter-heading"><h2>Фильтры</h2><button id="reset" class="text-button">Сбросить</button></div><div id="filters"></div></aside>
+    <main id="catalog" tabindex="-1">
+      <div class="searchbar"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Название, описание или тег…" aria-label="Поиск по каталогу" autocomplete="off"><kbd>/</kbd></label><button id="filter-toggle" class="quiet" aria-expanded="false">Фильтры</button></div>
+      <div class="toolbar"><div id="result-count" aria-live="polite"></div><div class="sorting"><label for="sort">Порядок</label><select id="sort"></select><button id="direction" class="square" aria-label="Обратный порядок" aria-pressed="false">↑</button></div></div>
+      <div id="active-filters" class="active-filters" aria-label="Активные фильтры"></div>
+      <div id="results"></div>
+      <div class="pagination"><button id="previous" class="quiet">← Назад</button><span id="page-info"></span><button id="next" class="quiet">Далее →</button></div>
+    </main>
+    <aside id="detail" class="detail" aria-label="Карточка каталога"><div class="detail-placeholder"><span>✧</span><h2>Открой страницу</h2><p>Выбери запись в каталоге.<br>Всё важное появится здесь.</p></div></aside>
+  </div>
+  <footer><span id="source-note"></span><span>Хранится на твоём устройстве · <kbd>/</kbd> поиск · <kbd>Esc</kbd> закрыть карточку</span></footer>
+  <dialog id="compare-dialog" class="compare-dialog" aria-labelledby="compare-title"><div class="dialog-head"><h2 id="compare-title">Сравнение редакций</h2><button id="close-compare" class="square" aria-label="Закрыть сравнение">×</button></div><p class="small">Описания и характеристики двух редакций. На телефоне версии расположены друг под другом.</p><div id="comparison" class="comparison"></div></dialog>
+  <dialog id="data-dialog" aria-labelledby="data-title"><div class="dialog-head"><h2 id="data-title">Мои данные</h2><button id="close-dialog" class="square" aria-label="Закрыть">×</button></div><p>Избранное и свои теги сохраняются в этом браузере. Резервная копия позволяет перенести их на другое устройство.</p><button id="export" class="primary">Скачать резервную копию</button><hr><label class="file-label">Восстановить из файла JSON<input id="import" type="file" accept=".json,application/json"></label><p class="small">Восстановление заменит избранное и свои теги. Каталог останется прежним.</p><p id="import-status" role="status"></p></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><p class="notice">Для поиска и фильтров включи JavaScript.</p></noscript>
+</body>
+</html>

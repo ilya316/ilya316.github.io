@@ -228,6 +228,31 @@
     page = Math.floor((index + direction) / pageSize) + 1;
     openEntry(visible[index + direction].id, true);
   }
+  let swipe = null;
+  const swipeEnabled = () => items && selectedId && (detailModal || window.innerWidth <= 1000) && !$('data-dialog').open && !$('compare-dialog').open;
+  $('detail').addEventListener('touchstart', event => {
+    swipe = null;
+    if (!swipeEnabled() || event.touches.length !== 1 || event.target.closest('button, a, input, textarea, select, [contenteditable], .description-table')) return;
+    const touch = event.touches[0];
+    if (touch.clientX < 24 || touch.clientX > window.innerWidth - 24) return;
+    swipe = { id: selectedId, x: touch.clientX, y: touch.clientY, time: Date.now(), horizontal: false };
+  }, { passive: true });
+  $('detail').addEventListener('touchmove', event => {
+    if (!swipe) return;
+    if (event.touches.length !== 1 || !swipeEnabled()) { swipe = null; return; }
+    const dx = event.touches[0].clientX - swipe.x, dy = event.touches[0].clientY - swipe.y;
+    if (!swipe.horizontal && Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) { swipe = null; return; }
+    if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5) swipe.horizontal = true;
+    if (swipe.horizontal && event.cancelable) event.preventDefault();
+  }, { passive: false });
+  $('detail').addEventListener('touchend', event => {
+    const gesture = swipe; swipe = null;
+    if (!gesture || !gesture.horizontal || !swipeEnabled() || gesture.id !== selectedId || event.touches.length || Date.now() - gesture.time > 900 || !window.getSelection()?.isCollapsed) return;
+    const touch = event.changedTouches[0]; if (!touch) return;
+    const dx = touch.clientX - gesture.x, dy = touch.clientY - gesture.y;
+    if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) navigateEntry(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  $('detail').addEventListener('touchcancel', () => { swipe = null; }, { passive: true });
   function closeDetail() { selectedId = null; detailModal = false; $('detail').classList.remove('is-open'); updateDetailMode(); $('detail').replaceChildren(); const holder = el('div', 'detail-placeholder'); holder.append(el('span', '', '✧'), el('h2', '', 'Открой страницу'), el('p', '', 'Выбери запись в каталоге.')); $('detail').append(holder); renderList(); const target = returnFocus?.isConnected ? returnFocus : $('search'); target.focus({ preventScroll: true }); }
   function drawDetail() {
     const original = byId.get(selectedId); if (!original) return;
@@ -251,6 +276,7 @@
     if (items && entry.equipmentType && entry.equipmentType !== entry.category) content.append(el('p', 'detail-equipment-type', entry.category + ': ' + entry.equipmentType));
     if (entry.nameEn) content.append(el('p', 'name-en', entry.nameEn));
     if (items) content.append(el('p', 'small keyboard-hint', '← / → — предметы · ↑ / ↓ — прокрутка · Пробел / Enter — избранное · F — окно · Esc — назад'));
+    if (items) content.append(el('p', 'small swipe-hint', 'Свайп влево — следующий предмет, вправо — предыдущий.'));
     const versions = C.variants(entries, original);
     const switcher = el('div', 'version-switcher');
     for (const version of versions) {

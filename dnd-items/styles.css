@@ -46,6 +46,8 @@
 .detail-summary .rarity-badge{font-size:13px;padding:3px 10px}
 .detail-summary .detail-price{margin:0}
 .detail-equipment-type{font-size:14px;color:var(--text);margin:8px 0 14px;overflow-wrap:anywhere}
+.swipe-hint{display:none}
+@media(pointer:coarse),(max-width:1000px){.detail.is-open .swipe-hint{display:block;margin:10px 0}.detail.is-open .keyboard-hint{display:none}}
 .detail-backdrop{position:fixed;inset:0;z-index:19;background:#08060eb3;backdrop-filter:blur(3px)}
 .detail-backdrop[hidden]{display:none}
 .detail.is-open{box-shadow:none}
